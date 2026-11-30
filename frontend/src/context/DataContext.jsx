@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { db, initDB } from '../services/db';
+import { db, initDB, defaultVideoSamples, defaultDesignSamples } from '../services/db';
 import { api } from '../services/api';
 import { INITIAL_SERVICES, INITIAL_EQUIPMENT, INITIAL_MACHINERY_VIDEOS } from '../components/Services/servicesData';
 
@@ -74,22 +74,61 @@ export const DataProvider = ({ children }) => {
         }
         try {
             const vRes = await api('/videos').catch(() => null);
-            if (vRes && vRes.videos && vRes.videos.length > 0) {
-                setVideoSamples(vRes.videos);
-            } else {
-                setVideoSamples(db.getVideoSamples());
+            const serverVideos = (vRes && vRes.videos && vRes.videos.length > 0) ? vRes.videos : [];
+            const localVideos = db.getVideoSamples() || [];
+            
+            // Build merged list: server videos first (newest uploaded), then local custom videos, then defaults
+            const mergedVideos = [...serverVideos];
+            for (const lv of localVideos) {
+                const exists = mergedVideos.some(sv => 
+                    (sv.id && sv.id === lv.id) || 
+                    (sv._id && sv._id === lv.id) || 
+                    (sv.title === lv.title && sv.videoUrl === lv.videoUrl)
+                );
+                if (!exists) {
+                    mergedVideos.push(lv);
+                }
             }
+            for (const dv of (defaultVideoSamples || [])) {
+                const exists = mergedVideos.some(v => 
+                    v.id === dv.id || 
+                    (v.title === dv.title && v.category === dv.category)
+                );
+                if (!exists) {
+                    mergedVideos.push(dv);
+                }
+            }
+            setVideoSamples(mergedVideos);
         } catch {
             setVideoSamples(db.getVideoSamples());
         }
 
         try {
             const dRes = await api('/designs').catch(() => null);
-            if (dRes && dRes.designs && dRes.designs.length > 0) {
-                setDesignSamples(dRes.designs);
-            } else {
-                setDesignSamples(db.getDesignSamples());
+            const serverDesigns = (dRes && dRes.designs && dRes.designs.length > 0) ? dRes.designs : [];
+            const localDesigns = db.getDesignSamples() || [];
+            
+            const mergedDesigns = [...serverDesigns];
+            for (const ld of localDesigns) {
+                const exists = mergedDesigns.some(sd => 
+                    (sd.id && sd.id === ld.id) || 
+                    (sd._id && sd._id === ld.id) || 
+                    (sd.title === ld.title && sd.image === ld.image)
+                );
+                if (!exists) {
+                    mergedDesigns.push(ld);
+                }
             }
+            for (const dd of (defaultDesignSamples || [])) {
+                const exists = mergedDesigns.some(d => 
+                    d.id === dd.id || 
+                    (d.title === dd.title && d.category === dd.category)
+                );
+                if (!exists) {
+                    mergedDesigns.push(dd);
+                }
+            }
+            setDesignSamples(mergedDesigns);
         } catch {
             setDesignSamples(db.getDesignSamples());
         }
@@ -119,11 +158,21 @@ export const DataProvider = ({ children }) => {
 
         try {
             const mvRes = await api('/services/videos').catch(() => null);
-            if (mvRes?.videos && mvRes.videos.length > 0) {
-                setMachineryVideos(mvRes.videos);
-            } else {
-                setMachineryVideos(INITIAL_MACHINERY_VIDEOS);
+            const serverMachinery = (mvRes && mvRes.videos && mvRes.videos.length > 0) ? mvRes.videos : [];
+            const localMachinery = INITIAL_MACHINERY_VIDEOS || [];
+            
+            const mergedMachinery = [...serverMachinery];
+            for (const lm of localMachinery) {
+                const exists = mergedMachinery.some(sm => 
+                    (sm.id && sm.id === lm.id) || 
+                    (sm._id && sm._id === lm.id) || 
+                    (sm.title === lm.title && sm.videoUrl === lm.videoUrl)
+                );
+                if (!exists) {
+                    mergedMachinery.push(lm);
+                }
             }
+            setMachineryVideos(mergedMachinery);
         } catch {
             setMachineryVideos(INITIAL_MACHINERY_VIDEOS);
         }

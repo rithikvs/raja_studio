@@ -66,6 +66,7 @@ const AdminMedia = () => {
     const [siteImages, setSiteImages] = useState({
         logoImage: cms?.logoImage || '',
         heroImage: cms?.heroImage || '',
+        heroVideo: cms?.heroVideo || '',
         promoBannerImage: cms?.promoBannerImage || '',
         atelierImage: cms?.atelierImage || '',
         videoHeroImage: cms?.videoHeroImage || '',
@@ -78,6 +79,7 @@ const AdminMedia = () => {
             setSiteImages({
                 logoImage: cms.logoImage || '',
                 heroImage: cms.heroImage || '',
+                heroVideo: cms.heroVideo || '',
                 promoBannerImage: cms.promoBannerImage || '',
                 atelierImage: cms.atelierImage || '',
                 videoHeroImage: cms.videoHeroImage || '',
@@ -448,6 +450,28 @@ const AdminMedia = () => {
             ========================================================= */}
             {activeTab === 'videos' && (
                 <div className={styles.tabContent}>
+                    {/* Live Sync Banner */}
+                    <div style={{ 
+                        background: 'linear-gradient(135deg, rgba(6, 78, 59, 0.08), rgba(217, 175, 69, 0.12))', 
+                        border: '1.5px solid var(--color-champagne-gold)', 
+                        borderRadius: '14px', 
+                        padding: '1rem 1.4rem', 
+                        marginBottom: '1.5rem', 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0.85rem' 
+                    }}>
+                        <Sparkles size={22} color="var(--color-champagne-gold)" style={{ flexShrink: 0 }} />
+                        <div>
+                            <div style={{ fontWeight: 800, color: 'var(--color-emerald-deep)', fontSize: '0.92rem' }}>
+                                Live Homepage & User Showcase Synchronization
+                            </div>
+                            <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '0.2rem' }}>
+                                All sample videos uploaded here automatically appear in real time on the <strong>Homepage ("Atelier in Motion" Video Showcase)</strong> and the dedicated <strong>/video-editing</strong> showcase.
+                            </div>
+                        </div>
+                    </div>
+
                     {/* Filter Bar */}
                     <div className={styles.filterBar}>
                         <input 
@@ -729,6 +753,53 @@ const AdminMedia = () => {
                                     <div className={styles.placeholderThumb}>
                                         <ImageIcon size={24} />
                                         <span>Default Luxury Trunk Photo</span>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* 2B. HOMEPAGE HERO VIDEO */}
+                        <div className={styles.imageConfigRow}>
+                            <div className={styles.imageInfo}>
+                                <div className={styles.fieldBadge}>HOMEPAGE HERO FILM</div>
+                                <h3>Homepage Featured Video / Film</h3>
+                                <p>Shown on the Homepage Hero with an interactive "Watch Atelier Film" play badge. Enter a video URL or YouTube link.</p>
+                                
+                                <div className={styles.inputActionGroup}>
+                                    <input 
+                                        type="text" 
+                                        placeholder="e.g. /service-videos/laser-cutting.mp4 or YouTube URL" 
+                                        value={siteImages.heroVideo || ''}
+                                        onChange={(e) => updateSiteImage('heroVideo', e.target.value, false)}
+                                        className={styles.urlInput}
+                                        style={{ flex: 1 }}
+                                    />
+                                    {siteImages.heroVideo && (
+                                        <button 
+                                            type="button" 
+                                            className={styles.clearBtn}
+                                            onClick={() => updateSiteImage('heroVideo', '', false)}
+                                            style={{ height: '42px', padding: '0 1rem' }}
+                                        >
+                                            Clear
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className={styles.liveThumbBox}>
+                                {siteImages.heroVideo ? (
+                                    <div className={styles.bannerPreviewContainer} style={{ background: '#000' }}>
+                                        <SafeVideo 
+                                            src={siteImages.heroVideo} 
+                                            controls 
+                                            style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                                        />
+                                    </div>
+                                ) : (
+                                    <div className={styles.placeholderThumb}>
+                                        <Video size={24} />
+                                        <span>Default Featured Sample Video</span>
                                     </div>
                                 )}
                             </div>

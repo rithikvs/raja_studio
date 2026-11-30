@@ -4,12 +4,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { 
     ChevronRight, Star, Heart, Camera, Gift, ShieldCheck, Truck, 
     Sparkles, ShoppingBag, Award, HeartHandshake, ArrowRight,
-    CheckCircle, ChevronLeft, Send, Sparkle, Tag, Clock, RefreshCw
+    CheckCircle, ChevronLeft, Send, Sparkle, Tag, Clock, RefreshCw,
+    Play, Film, X, MessageSquare, Scissors
 } from 'lucide-react';
 import styles from './Home.module.css';
 import Button from '../components/UI/Button';
 import { useData } from '../context/DataContext';
 import { useCart } from '../context/CartContext';
+import { SafeVideo } from '../utils/videoStorage';
 import { getProductDisplayPrice, getProductRegularPrice } from '../utils/productUtils';
 import { 
     TiltCard, 
@@ -22,12 +24,31 @@ import {
 } from '../components/Motion';
 
 const Home = () => {
-    const { products, categories, cms } = useData();
+    const { products, categories, cms, videoSamples = [], machineryVideos = [] } = useData();
     const { toggleWishlist, isInWishlist, addToCart } = useCart();
     const navigate = useNavigate();
 
     // Active Tab for Featured Products
     const [activeTab, setActiveTab] = useState('all');
+
+    // Video Player Modal & Showcase Tab State
+    const [activeVideoModal, setActiveVideoModal] = useState(null);
+    const [videoFilterCategory, setVideoFilterCategory] = useState('All');
+
+    // Combine all uploaded studio reels and machinery videos
+    const allHomeVideos = [
+        ...videoSamples.map(v => ({ ...v, source: 'reel' })),
+        ...machineryVideos.map(m => ({ 
+            ...m, 
+            source: 'machine', 
+            tools: Array.isArray(m.features) ? m.features : [m.machineModel].filter(Boolean),
+            aspect: m.aspect || '16:9 Cinema'
+        }))
+    ];
+
+    const featuredHeroVideo = cms?.heroVideo 
+        ? { title: 'Studio Atelier Film', videoUrl: cms.heroVideo, thumbnail: cms?.heroImage } 
+        : (allHomeVideos[0] || null);
 
     // Review Carousel State
     const [currentReviewIdx, setCurrentReviewIdx] = useState(0);
@@ -238,6 +259,17 @@ const Home = () => {
                                     Shop Best Sellers
                                 </Link>
                             </MagneticButton>
+                            {featuredHeroVideo && (
+                                <MagneticButton strength={0.22}>
+                                    <button 
+                                        type="button"
+                                        onClick={() => setActiveVideoModal(featuredHeroVideo)} 
+                                        className={styles.heroWatchFilmBtn}
+                                    >
+                                        <Play size={16} fill="#D9AF45" color="#D9AF45" /> Watch Film
+                                    </button>
+                                </MagneticButton>
+                            )}
                         </div>
 
                         {/* Trust Micro-Metrics */}
@@ -280,6 +312,22 @@ const Home = () => {
                                     className={styles.heroMainImg}
                                 />
                                 <div className={styles.heroImageGlow}></div>
+
+                                {featuredHeroVideo && (
+                                    <div 
+                                        className={styles.heroPlayPulseBadge}
+                                        onClick={() => setActiveVideoModal(featuredHeroVideo)}
+                                        title="Click to play studio video"
+                                    >
+                                        <div className={styles.playIconCircle}>
+                                            <Play size={20} fill="#064A3B" color="#064A3B" style={{ marginLeft: 2 }} />
+                                        </div>
+                                        <div className={styles.playTextBadge}>
+                                            <span>WATCH ATELIER FILM</span>
+                                            <small>{featuredHeroVideo.title || 'Studio Showcase'}</small>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Floating Floating Badge 1 */}
@@ -570,6 +618,122 @@ const Home = () => {
             </section>
 
             {/* ===================================================
+               7.5 OUR ATELIER IN MOTION – SAMPLE VIDEO & MACHINERY SHOWCASE
+            =================================================== */}
+            {allHomeVideos.length > 0 && (
+                <AnimatedSection className={styles.videoShowcaseSection}>
+                    <div className="container">
+                        <div className={styles.sectionHeaderWrap}>
+                            <span className={styles.sectionPreTitle}>ATELIER IN MOTION</span>
+                            <h2 className={styles.mainSectionTitle}>Cinematic Stories & Craftsmanship in Action</h2>
+                            <div className={styles.goldDivider}></div>
+                            <p className={styles.sectionLeadText}>
+                                Watch our studio-crafted wedding teasers, personalized unboxing reels, and precision production machines running live.
+                            </p>
+                        </div>
+
+                        {/* Video Category Filter Tabs */}
+                        <div className={styles.videoFilterTabs}>
+                            {['All', 'Wedding & Teasers', 'Birthday & Celebrations', 'Gift Reveals & Unboxing', 'UV Printing', 'Laser Cutting'].filter(cat => 
+                                cat === 'All' || allHomeVideos.some(v => v.category === cat)
+                            ).map((cat) => (
+                                <button
+                                    key={cat}
+                                    type="button"
+                                    className={`${styles.videoTabBtn} ${videoFilterCategory === cat ? styles.videoTabActive : ''}`}
+                                    onClick={() => setVideoFilterCategory(cat)}
+                                >
+                                    {cat}
+                                </button>
+                            ))}
+                        </div>
+
+                        {/* Video Cards Grid */}
+                        <StaggerReveal staggerDuration={0.07} className={styles.homeVideoGrid}>
+                            {allHomeVideos
+                                .filter(v => videoFilterCategory === 'All' || v.category === videoFilterCategory)
+                                .slice(0, 6)
+                                .map((video, idx) => (
+                                    <StaggerItem key={video.id || idx}>
+                                        <TiltCard maxTilt={5} scale={1.02} glare={false} className={styles.categoryTiltCard}>
+                                            <div className={styles.homeVideoCard}>
+                                                {/* Thumbnail with overlay play trigger */}
+                                                <div 
+                                                    className={styles.homeVideoThumbWrap}
+                                                    onClick={() => setActiveVideoModal(video)}
+                                                >
+                                                    <img 
+                                                        src={video.thumbnail || "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&auto=format&fit=crop&q=80"} 
+                                                        alt={video.title} 
+                                                        className={styles.homeVideoThumbImg}
+                                                    />
+                                                    <div className={styles.videoOverlayPlay}>
+                                                        <div className={styles.videoPlayCircle}>
+                                                            <Play size={22} fill="#064A3B" color="#064A3B" style={{ marginLeft: 2 }} />
+                                                        </div>
+                                                    </div>
+                                                    <span className={styles.videoPillBadge}>{video.category || 'Atelier Reel'}</span>
+                                                    {video.duration && (
+                                                        <span className={styles.videoDurationBadge}>
+                                                            <Clock size={11} style={{ marginRight: 3, verticalAlign: 'middle' }} />
+                                                            {video.duration}
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <div className={styles.homeVideoDetails}>
+                                                    <div className={styles.videoMetaTop}>
+                                                        <span className={styles.videoResBadge}>{video.resolution || '4K UHD'}</span>
+                                                        <span className={styles.videoAspectBadge}>{video.aspect || '16:9'}</span>
+                                                    </div>
+
+                                                    <h3 className={styles.homeVideoTitle}>{video.title}</h3>
+                                                    <p className={styles.homeVideoDesc}>{video.description || 'Professional studio color grading, audio enhancement, and cinematic storytelling.'}</p>
+
+                                                    {video.tools && (
+                                                        <div className={styles.videoToolsList}>
+                                                            {(Array.isArray(video.tools) ? video.tools : [video.tools]).slice(0, 3).map((t, i) => (
+                                                                <span key={i} className={styles.videoToolTag}>#{t}</span>
+                                                            ))}
+                                                        </div>
+                                                    )}
+
+                                                    <div className={styles.homeVideoActions}>
+                                                        <button 
+                                                            type="button"
+                                                            onClick={() => setActiveVideoModal(video)}
+                                                            className={styles.watchVideoCardBtn}
+                                                        >
+                                                            <Play size={14} fill="currentColor" /> Watch Video
+                                                        </button>
+                                                        <Link 
+                                                            to={video.source === 'machine' ? '/services' : '/video-editing'}
+                                                            className={styles.similarStyleLink}
+                                                        >
+                                                            {video.source === 'machine' ? 'Learn More' : 'Book Style'}
+                                                        </Link>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </TiltCard>
+                                    </StaggerItem>
+                                ))}
+                        </StaggerReveal>
+
+                        {/* Showcase Footer Links */}
+                        <div className={styles.videoShowcaseFooter}>
+                            <Link to="/video-editing" className={styles.viewAllVideosBtn}>
+                                <Film size={17} /> Explore All Sample Videos ({videoSamples.length})
+                            </Link>
+                            <Link to="/services" className={styles.viewAllMachineryBtn}>
+                                <Sparkles size={17} /> Explore All Machines & Services ({machineryVideos.length})
+                            </Link>
+                        </div>
+                    </div>
+                </AnimatedSection>
+            )}
+
+            {/* ===================================================
                8. PERSONALIZED GIFTING DEDICATED SECTION
             =================================================== */}
             <AnimatedSection className="section-padding">
@@ -832,6 +996,75 @@ const Home = () => {
                     </div>
                 </div>
             </AnimatedSection>
+
+            {/* ===================================================
+               12. LUXURY VIDEO PREVIEW MODAL
+            =================================================== */}
+            <AnimatePresence>
+                {activeVideoModal && (
+                    <div className={styles.videoModalBackdrop} onClick={() => setActiveVideoModal(null)}>
+                        <motion.div 
+                            className={styles.videoModalContainer}
+                            initial={{ opacity: 0, scale: 0.94 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.94 }}
+                            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <button 
+                                type="button"
+                                className={styles.videoModalCloseBtn}
+                                onClick={() => setActiveVideoModal(null)}
+                                aria-label="Close video preview"
+                            >
+                                <X size={22} />
+                            </button>
+
+                            <div className={styles.videoModalPlayerWrap}>
+                                <SafeVideo
+                                    src={activeVideoModal.videoUrl}
+                                    poster={activeVideoModal.thumbnail}
+                                    controls={true}
+                                    autoPlay={true}
+                                    playsInline={true}
+                                    className={styles.videoModalPlayerEl}
+                                />
+                            </div>
+
+                            <div className={styles.videoModalMeta}>
+                                <div className={styles.videoModalMetaHeader}>
+                                    <div>
+                                        <span className={styles.modalCategoryBadge}>{activeVideoModal.category}</span>
+                                        <h3 className={styles.modalVideoHeading}>{activeVideoModal.title}</h3>
+                                    </div>
+                                    <span className={styles.modalResBadge}>{activeVideoModal.resolution || '4K UHD • 60 FPS'}</span>
+                                </div>
+
+                                {activeVideoModal.description && (
+                                    <p className={styles.modalVideoDescription}>{activeVideoModal.description}</p>
+                                )}
+
+                                <div className={styles.videoModalFooterRow}>
+                                    <div className={styles.modalToolsTags}>
+                                        {activeVideoModal.tools && (Array.isArray(activeVideoModal.tools) ? activeVideoModal.tools : [activeVideoModal.tools]).map((tool, idx) => (
+                                            <span key={idx} className={styles.modalToolPill}>#{tool}</span>
+                                        ))}
+                                    </div>
+
+                                    <a
+                                        href={`https://wa.me/${cms?.phone?.replace(/[^0-9]/g, '') || '917708552461'}?text=${encodeURIComponent(`Hi Studio Gift Shop, I saw your video "${activeVideoModal.title}" on the homepage and would like to order or inquire about this service!`)}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.modalWhatsAppBtn}
+                                    >
+                                        <MessageSquare size={16} /> Book / Inquire on WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </div>
     );
 };

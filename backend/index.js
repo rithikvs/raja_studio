@@ -997,7 +997,11 @@ app.use((error, _req, res, next) => {
 });
 client.connect().then(async () => { 
   database = client.db(process.env.MONGODB_DB_NAME || 'raja_studio'); 
-  await Promise.all(['users', 'addresses', 'products', 'orders', 'order_items', 'order_images', 'order_status_history'].map((name) => database.createCollection(name).catch(() => null))); 
+  await Promise.all([
+    'users', 'addresses', 'products', 'orders', 'order_items', 
+    'order_images', 'order_status_history', 'video_samples', 
+    'design_samples', 'services', 'service_equipment', 'machinery_videos', 'cms'
+  ].map((name) => database.createCollection(name).catch(() => null))); 
   await Promise.all([
     database.collection('users').createIndex({ email: 1 }, { unique: true }), 
     database.collection('users').createIndex({ phone: 1 }, { unique: true }), 

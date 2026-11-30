@@ -1348,3 +1348,556 @@
         justify-content: center;
     }
 }
+
+/* ===================================================
+   HERO VIDEO ENHANCEMENTS
+=================================================== */
+.heroWatchFilmBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.6rem;
+    border-radius: 50px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-champagne-gold);
+    color: var(--color-emerald-deep);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(217, 175, 69, 0.18);
+}
+
+.heroWatchFilmBtn:hover {
+    background: var(--color-emerald-deep);
+    color: var(--color-golden-yellow);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.25);
+}
+
+.heroPlayPulseBadge {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--color-champagne-gold);
+    border-radius: 50px;
+    padding: 0.6rem 1.25rem 0.6rem 0.6rem;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.heroPlayPulseBadge:hover {
+    transform: scale(1.04);
+    box-shadow: 0 14px 30px rgba(217, 175, 69, 0.35);
+}
+
+.playIconCircle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F5D77F, #D9AF45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(217, 175, 69, 0.4);
+}
+
+.playTextBadge {
+    display: flex;
+    flex-direction: column;
+}
+
+.playTextBadge span {
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--color-emerald-deep);
+    letter-spacing: 1px;
+}
+
+.playTextBadge small {
+    font-size: 0.72rem;
+    color: #64748b;
+    font-weight: 600;
+    max-width: 170px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===================================================
+   HOMEPAGE VIDEO SHOWCASE SECTION
+=================================================== */
+.videoShowcaseSection {
+    background: linear-gradient(180deg, #FDFBF7 0%, #F8F5EC 100%);
+    padding: 5.5rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    position: relative;
+}
+
+.videoFilterTabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 2.75rem;
+    flex-wrap: wrap;
+}
+
+.videoTabBtn {
+    background: #FFFFFF;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    padding: 0.6rem 1.35rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.videoTabBtn:hover {
+    color: var(--color-emerald-deep);
+    border-color: var(--color-champagne-gold);
+    background: #FAF7EF;
+}
+
+.videoTabActive {
+    background: var(--color-emerald-deep) !important;
+    color: var(--color-golden-yellow) !important;
+    border-color: var(--color-champagne-gold) !important;
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+}
+
+.homeVideoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 2.75rem;
+}
+
+.homeVideoCard {
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #e8ecf1;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.homeVideoCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-champagne-gold);
+    box-shadow: 0 12px 30px rgba(6, 78, 59, 0.12);
+}
+
+.homeVideoThumbWrap {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #0f172a;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.homeVideoThumbImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.homeVideoCard:hover .homeVideoThumbImg {
+    transform: scale(1.05);
+}
+
+.videoOverlayPlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.homeVideoThumbWrap:hover .videoOverlayPlay {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.videoPlayCircle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--color-champagne-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.homeVideoThumbWrap:hover .videoPlayCircle {
+    transform: scale(1.12);
+    background: #F5D77F;
+}
+
+.videoPillBadge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(6, 74, 59, 0.9);
+    color: var(--color-golden-yellow);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+}
+
+.videoDurationBadge {
+    position: absolute;
+    bottom: 0.85rem;
+    right: 0.85rem;
+    background: rgba(0, 0, 0, 0.75);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+}
+
+.homeVideoDetails {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.videoMetaTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.videoResBadge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-emerald-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.videoAspectBadge {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.homeVideoTitle {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--color-emerald-deep);
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+}
+
+.homeVideoDesc {
+    font-size: 0.86rem;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.videoToolsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+}
+
+.videoToolTag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.homeVideoActions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 0.85rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.watchVideoCardBtn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    background: var(--color-emerald-deep);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.watchVideoCardBtn:hover {
+    background: var(--color-luxury-green);
+    color: var(--color-golden-yellow);
+}
+
+.similarStyleLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 0.95rem;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.similarStyleLink:hover {
+    background: #f1f5f9;
+    border-color: var(--color-champagne-gold);
+    color: var(--color-emerald-deep);
+}
+
+.videoShowcaseFooter {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.viewAllVideosBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 50px;
+    background: var(--color-emerald-deep);
+    border: 1px solid var(--color-champagne-gold);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+}
+
+.viewAllVideosBtn:hover {
+    background: var(--color-luxury-green);
+    color: var(--color-golden-yellow);
+    transform: translateY(-2px);
+}
+
+.viewAllMachineryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 50px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--color-champagne-gold);
+    color: var(--color-emerald-deep);
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.viewAllMachineryBtn:hover {
+    background: #FAF7EF;
+    transform: translateY(-2px);
+}
+
+/* ===================================================
+   LUXURY VIDEO MODAL
+=================================================== */
+.videoModalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.videoModalContainer {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    background: #0f172a;
+    border-radius: 20px;
+    border: 1.5px solid var(--color-champagne-gold);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.videoModalCloseBtn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.2s ease;
+}
+
+.videoModalCloseBtn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+.videoModalPlayerWrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    max-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.videoModalPlayerEl {
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+.videoModalMeta {
+    padding: 1.5rem 1.75rem;
+    background: #1e293b;
+    color: #FFFFFF;
+}
+
+.videoModalMetaHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+.modalCategoryBadge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-champagne-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modalVideoHeading {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    color: #FAF7EF;
+    margin: 0.2rem 0 0;
+}
+
+.modalResBadge {
+    background: rgba(217, 175, 69, 0.15);
+    border: 1px solid var(--color-champagne-gold);
+    color: var(--color-golden-yellow);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.modalVideoDescription {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+.videoModalFooterRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modalToolsTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.modalToolPill {
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+}
+
+.modalWhatsAppBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.35rem;
+    background: #25D366;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.modalWhatsAppBtn:hover {
+    background: #1ea952;
+    transform: translateY(-2px);
+}
